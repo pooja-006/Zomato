@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zomato</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body, html {
+      height: 100%;
+      overflow-x: hidden;
+    }
+
+    header {
+      position: absolute;
+      width: 100%;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      background: transparent;
+      color: white;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      font-weight: 600;
+    }
+
+    nav a {
+      margin-left: 25px;
+      text-decoration: none;
+      color: white;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: lightpink;
+    }
+
+    .hero {
+      height: 100vh;
+      background: url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092') no-repeat center center/cover;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      position: relative;
+    }
+
+    .overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 90%;
+    }
+
+    .hero h2 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+
+    .search-box {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-box input {
+      padding: 12px 16px;
+      border: none;
+      border-radius: 5px;
+      width: 280px;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .search-box button {
+      background-color: crimson;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      padding: 12px 24px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .search-box button:hover {
+      background-color: darkred;
+    }
+
+    footer {
+      background-color: #111;
+      color: #ccc;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: lightcoral;
+      margin: 0 8px;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      .hero h2 {
+        font-size: 2rem;
+      }
+
+      .search-box input {
+        width: 90%;
+      }
+
+      .search-box {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Zomato</h1>
+    <nav id="navLinks"></nav>
+  </header>
+
+  <section class="hero">
+    <div class="overlay"></div>
+    <div class="hero-content">
+      <h2>Discover the best food & drinks in your city</h2>
+      <div class="search-box">
+        <input type="text" placeholder="Enter your location" id="locationInput" />
+        <input type="text" placeholder="Search for restaurants or cuisines" id="searchInput" />
+        <button onclick="handleSearch()">Search</button>
+        
+      </div>
+    </div>
+  </section>
+
+  <footer style="background-color: #232F3E; color: white; padding: 40px 20px 10px; font-family: Arial, sans-serif;">
+  <div style="text-align: center; padding-bottom: 20px; font-size: 14px;">
+    <a href="#" style="color: #ddd; text-decoration: none;">Back to top</a>
+  </div>
+  
+  <div style="display: flex; flex-wrap: wrap; justify-content: space-around; max-width: 1200px; margin: auto;">
+    <div>
+      <h4 style="margin-bottom: 10px;">Get to Know Us</h4>
+      <ul style="list-style: none; padding: 0; font-size: 14px;">
+        <li><a href="#" style="color: #ddd;">About Us</a></li>
+        <li><a href="#" style="color: #ddd;">Careers</a></li>
+        <li><a href="#" style="color: #ddd;">Press Releases</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4 style="margin-bottom: 10px;">Connect with Us</h4>
+      <ul style="list-style: none; padding: 0; font-size: 14px;">
+        <li><a href="#" style="color: #ddd;">Facebook</a></li>
+        <li><a href="#" style="color: #ddd;">Twitter</a></li>
+        <li><a href="#" style="color: #ddd;">Instagram</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4 style="margin-bottom: 10px;">Make Money with Us</h4>
+      <ul style="list-style: none; padding: 0; font-size: 14px;">
+        <li><a href="#" style="color: #ddd;">Sell on Zomato</a></li>
+        <li><a href="#" style="color: #ddd;">Affiliate Program</a></li>
+        <li><a href="#" style="color: #ddd;">Restaurant Partners</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4 style="margin-bottom: 10px;">Let Us Help You</h4>
+      <ul style="list-style: none; padding: 0; font-size: 14px;">
+        <li><a href="#" style="color: #ddd;">Help</a></li>
+        <li><a href="#" style="color: #ddd;">Support</a></li>
+        <li><a href="#" style="color: #ddd;">FAQs</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <hr style="margin: 30px auto; border-color: #444; width: 90%;" />
+
+  <div style="text-align: center; font-size: 13px; color: #999;">
+    <p>&copy; 2025 Zomato . All Rights Reserved.</p>
+
+  </div>
+</footer>
+
+
+  <script>
+    const nav = document.getElementById("navLinks");
+    const role = localStorage.getItem("role") || "guest";
+
+    const links = {
+      guest: [
+        { name: "Home", href: "index.html" },
+        { name: "Sign Up", href: "signup.html" },
+        { name: "Login", href: "login.html" },
+        { name: "About", href: "about.html" },
+        { name: "Contact", href: "contact.html" },
+        { name: "FAQ", href: "faq.html" }
+      ],
+      student: [
+        { name: "Home", href: "index.html" },
+        { name: "Menu", href: "menu.html" },
+        
+        { name: "Restaurants", href: "restaurant.html" },
+        { name: "Logout", href: "#", onclick: "logout()" }
+      ],
+      admin: [
+        { name: "Dashboard", href: "admin-dashboard.html" },
+        { name: "Manage Menu", href: "manage-menu.html" },
+        { name: "Users", href: "users.html" },
+        { name: "Logout", href: "#", onclick: "logout()" }
+      ]
+    };
+
+    const userLinks = links[role];
+    nav.innerHTML = userLinks.map(link =>
+      `<a href="${link.href}" ${link.onclick ? `onclick="${link.onclick}"` : ''}>${link.name}</a>`
+    ).join("");
+
+    function logout() {
+      localStorage.removeItem("role");
+      location.reload();
+    }
+
+   
+    function handleSearch() {
+  const location = document.getElementById("locationInput").value.trim();
+  const search = document.getElementById("searchInput").value.trim();
+
+  const modal = document.getElementById("searchModal");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalMessage = document.getElementById("modalMessage");
+
+  if (location && search) {
+    modalTitle.textContent = "Search Successful!";
+    modalMessage.textContent = `Showing results for "${search}" in "${location}"`;
+    modal.style.display = "block";
+  } else {
+    modalTitle.textContent = "Missing Information";
+    modalMessage.textContent = "Please fill both location and search fields.";
+    modal.style.display = "block";
+  }
+}
+
+function closeModal() {
+  document.getElementById("searchModal").style.display = "none";
+}
+
+  </script>
+  <!-- Search Popup Modal -->
+<div id="searchModal" style="display: none;">
+  <div style="
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  ">
+    <div style="
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      text-align: center;
+      max-width: 90%;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    ">
+      <h2 style="color: crimson;" id="modalTitle">Searching...</h2>
+      <p id="modalMessage" style="margin-top: 10px;"></p>
+      <button onclick="closeModal()" style="
+        margin-top: 20px;
+        padding: 10px 20px;
+        background-color: crimson;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+      ">Close</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

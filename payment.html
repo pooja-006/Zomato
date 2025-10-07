@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Payment - Zomato</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: sans-serif;
+      background-color: mintcream;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px;
+    }
+
+    header {
+      background-color: crimson;
+      color: white;
+      width: 100%;
+      padding: 15px;
+      text-align: center;
+    }
+
+    .payment-box {
+      background-color: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      max-width: 450px;
+      width: 90%;
+      margin-top: 30px;
+    }
+
+    h2 {
+      text-align: center;
+      color: darkgreen;
+    }
+
+    label {
+      display: block;
+      margin: 10px 0 5px;
+      font-weight: bold;
+    }
+
+    input[type="text"], input[type="number"] {
+      width: 100%;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid lightgray;
+      margin-bottom: 10px;
+    }
+
+    .payment-method {
+      margin: 15px 0;
+    }
+
+    .payment-method input {
+      margin-right: 8px;
+    }
+
+    .method-details {
+      display: none;
+      margin-top: 10px;
+    }
+
+    button {
+      background-color: crimson;
+      color: white;
+      padding: 12px;
+      border: none;
+      width: 100%;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: indianred;
+    }
+
+    .back-link {
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .back-link a {
+      text-decoration: none;
+      color: darkblue;
+      font-weight: bold;
+    }
+
+    .back-link a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>💳 Payment</h1>
+  </header>
+
+  <div class="payment-box">
+    <h2 id="payment-total">Total: ₹0</h2>
+    <form id="paymentForm">
+      <label>Payment Method:</label>
+      <div class="payment-method">
+        <input type="radio" name="method" value="upi" checked> UPI<br>
+        <input type="radio" name="method" value="card"> Credit / Debit Card<br>
+        <input type="radio" name="method" value="cod"> Cash on Delivery
+      </div>
+
+      <div id="upi" class="method-details">
+        <label>UPI ID</label>
+        <input type="text" placeholder="example@upi">
+      </div>
+
+      <div id="card" class="method-details">
+        <label>Card Number</label>
+        <input type="text" maxlength="16" placeholder="Enter 16-digit card number">
+        <label>Expiry</label>
+        <input type="text" placeholder="MM/YY">
+        <label>CVV</label>
+        <input type="number" maxlength="3" placeholder="123">
+      </div>
+
+      <label>Full Name</label>
+      <input type="text" placeholder="Enter your name" required>
+
+      <label>Delivery Address</label>
+      <input type="text" placeholder="Enter address" required>
+
+      <button type="submit">Pay Now</button>
+    </form>
+  </div>
+
+  <div class="back-link">
+    <a href="index.html">← Back to Home</a>
+  </div>
+
+  <script>
+    const form = document.getElementById('paymentForm');
+    const methodInputs = document.querySelectorAll('input[name="method"]');
+    const details = {
+      upi: document.getElementById('upi'),
+      card: document.getElementById('card'),
+    };
+
+    function showMethodFields() {
+      const selected = document.querySelector('input[name="method"]:checked').value;
+      for (let key in details) {
+        details[key].style.display = key === selected ? 'block' : 'none';
+      }
+    }
+
+    methodInputs.forEach(input => {
+      input.addEventListener('change', showMethodFields);
+    });
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = form.querySelector('input[placeholder="Enter your name"]').value;
+      alert(`Thank you ${name}! Your payment of ₹358 was successful.`);
+      form.reset();
+      showMethodFields(); // reset method UI
+    });
+
+    // Initial display
+    showMethodFields();
+
+ const totalText = localStorage.getItem("cartTotal");
+  document.getElementById("payment-total").textContent = totalText || "Total: ₹0";
+
+  // Handle payment submission
+  const forms = document.querySelector("form");
+  forms.addEventListener("submit", function (e) {
+    e.preventDefault();
+    alert("🎉 Order placed successfully!");
+    localStorage.removeItem("cart"); // clear cart
+    localStorage.removeItem("cartTotal");
+    window.location.href = "thankyou.html"; // or redirect to a thank you page
+  });
+
+
+
+  </script>
+
+</body>
+</html>

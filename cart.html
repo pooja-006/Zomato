@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cart - Zomato</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #fffaf4;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    h1 {
+      text-align: center;
+      color: crimson;
+      margin-top: 30px;
+    }
+
+    .cart-item {
+      background: white;
+      border-radius: 10px;
+      padding: 15px;
+      margin: 20px auto;
+      width: 80%;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .cart-item img {
+      width: 120px;
+      height: 90px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .cart-details {
+      flex: 1;
+    }
+
+    .cart-details h3 {
+      margin: 0;
+      color: crimson;
+    }
+
+    .cart-details p {
+      margin: 5px 0;
+    }
+
+    .remove-btn {
+      background: crimson;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .total {
+      text-align: center;
+      font-size: 20px;
+      font-weight: bold;
+      margin-top: 20px;
+    }
+
+    .back-btn {
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    .back-btn a {
+      color: crimson;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .popup {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: crimson;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      display: none;
+      z-index: 999;
+    }
+
+    footer {
+      background: #f5f5f5;
+      padding: 15px;
+      text-align: center;
+      color: #777;
+      margin-top: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="popup" id="popup">Item removed from cart</div>
+
+  <h1>🛒 Your Cart</h1>
+  <div id="cart-container"></div>
+  <div class="total" id="cart-total"></div>
+
+<div class="back-btn">
+ 
+  <button onclick="goToPayment()" style="background-color: crimson; color: white; border: none; padding: 10px 20px; border-radius: 8px; font-size: 16px; cursor: pointer;">
+    Order Now
+  </button>
+</div>
+
+  <div class="back-btn">
+    <a href="menu.html">← Back to Menu</a>
+  </div>
+
+  <footer>© 2025 Zomato </footer>
+
+  <script>
+    const cartItems = JSON.parse(localStorage.getItem("cart")) || [];
+    const container = document.getElementById('cart-container');
+    const totalBox = document.getElementById('cart-total');
+    const popup = document.getElementById('popup');
+
+    function showPopup(message) {
+      popup.textContent = message;
+      popup.style.display = 'block';
+      setTimeout(() => popup.style.display = 'none', 2000);
+    }
+
+    function renderCart() {
+      container.innerHTML = "";
+      let total = 0;
+
+      if (cartItems.length === 0) {
+        container.innerHTML = "<p style='text-align:center'>Your cart is empty.</p>";
+        totalBox.textContent = "";
+        return;
+      }
+
+      cartItems.forEach((item, index) => {
+        total += item.price;
+
+        const div = document.createElement('div');
+        div.className = 'cart-item';
+        div.innerHTML = `
+          <img src="${item.image}" alt="${item.name}">
+          <div class="cart-details">
+            <h3>${item.name}</h3>
+          
+            <p>Price: ₹${item.price}</p>
+          </div>
+          <button class="remove-btn" onclick="removeItem(${index})">Remove</button>
+        `;
+        container.appendChild(div);
+      });
+
+      totalBox.textContent = `Total Amount: ₹${total}`;
+    }
+
+    function removeItem(index) {
+      cartItems.splice(index, 1);
+      localStorage.setItem("cart", JSON.stringify(cartItems));
+      renderCart();
+      showPopup("Item removed from cart");
+    }
+    function addToCart(product) {
+  // Check if already in cart
+  const existingItem = cartItems.find(item => item.name === product.name);
+  if (existingItem) {
+    existingItem.quantity += 1;
+  } else {
+    product.quantity = 1; // ✅ Important!
+    cartItems.push(product);
+  }
+  updateCart();
+}
+
+
+    renderCart();
+function goToPayment() {
+  if (cartItems.length === 0) {
+    showPopup("Your cart is empty!");
+    return;
+  }
+
+  showPopup("Redirecting to payment...");
+  
+  // Delay redirect to show the popup
+  setTimeout(() => {
+    localStorage.setItem("cartTotal", totalBox.textContent);
+    window.location.href = "payment.html";
+  }, 1500); // 1.5 second delay for popup visibility
+}
+
+
+  </script>
+
+</body>
+</html>
